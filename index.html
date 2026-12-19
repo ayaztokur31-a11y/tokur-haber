@@ -1,42 +1,32 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOKUR GAZETE — Dijital Gazete</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOKUR GAZETE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-<header class="masthead">
-  <div class="topline"><span>BAĞIMSIZ DİJİTAL GAZETE</span><span id="today"></span></div>
-  <h1>TOKUR GAZETE</h1>
-  <p class="motto">DÜNYADAN • TEKNOLOJİDEN • EĞİTİMDEN • SPORDAN</p>
-  <nav id="nav">
-    <button class="active" data-category="Tümü">Tümü</button>
-    <button data-category="Dünya">Dünya</button>
-    <button data-category="Teknoloji">Teknoloji</button>
-    <button data-category="Eğitim">Eğitim</button>
-    <button data-category="Spor">Spor</button>
-  </nav>
-</header>
-<main>
-  <section class="notice">
-    <strong>İLK TASLAK</strong>
-    <span>Bu sürüm tasarım demosudur. Aşağıdaki örnek haberler gerçek veya güncel haber değildir. Canlı haber akışı henüz bağlanmadı.</span>
-  </section>
-  <section class="paper-head">
-    <h2>GÜNÜN HABERLERİ</h2>
-    <div class="rule"></div>
-    <p>Haberleri kaynaklarından takip edin.</p>
-  </section>
-  <section id="status" class="status">Canlı haber bağlantısı bekleniyor · Otomatik kontrol: 30 dakika hedefi</section>
-  <section id="stories" class="stories" aria-live="polite"></section>
-</main>
-<footer>
-  <strong>TOKUR GAZETE</strong>
-  <p>Haber başlıkları ve kısa özetler kaynak gösterilerek sunulmalıdır. Tam haber metinleri ve fotoğraflar için ilgili yayıncının izni gerekir.</p>
-  <small>© TOKUR GAZETE — Taslak sürüm</small>
-</footer>
-<script src="app.js"></script>
+  <header class="masthead">
+    <p class="date-line">BAĞIMSIZ • GÜNCEL • KLASİK</p>
+    <h1>TOKUR GAZETE</h1>
+    <p class="tagline">Dünyadan ve Türkiye'den haberler</p>
+    <nav id="category-nav" aria-label="Haber kategorileri">
+      <button class="filter active" data-category="Tümü">Tümü</button>
+      <button class="filter" data-category="Dünya">Dünya</button>
+      <button class="filter" data-category="Teknoloji">Teknoloji</button>
+      <button class="filter" data-category="Eğitim">Eğitim</button>
+      <button class="filter" data-category="Spor">Spor</button>
+    </nav>
+  </header>
+  <main class="page">
+    <div class="section-heading"><span>SON HABERLER</span><span id="status">Haberler yükleniyor…</span></div>
+    <section id="news-list" class="news-grid" aria-live="polite"></section>
+    <p id="empty-message" class="notice" hidden>Henüz yayımlanmış haber yok. Daha sonra tekrar kontrol et.</p>
+  </main>
+  <footer><span>TOKUR GAZETE</span><a href="admin.html">Yönetici girişi</a></footer>
 </body>
 </html>

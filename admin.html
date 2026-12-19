@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOKUR YÖNETİM</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="masthead admin-masthead">
+    <p class="date-line">TOKUR GAZETE • KONTROL MERKEZİ</p>
+    <h1>TOKUR YÖNETİM</h1>
+    <p class="tagline">Haber ekle ve yayımladığın haberleri yönet</p>
+  </header>
+  <main class="page admin-page">
+    <section id="login-panel" class="panel">
+      <h2>Yönetici girişi</h2>
+      <p>Supabase hesabında yönetici olarak tanımlanan e-posta adresinle giriş yap.</p>
+      <form id="login-form">
+        <label>E-posta<input id="email" type="email" autocomplete="username" required></label>
+        <label>Şifre<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Giriş yap</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+
+    <section id="editor-panel" class="panel" hidden>
+      <div class="panel-top"><h2>Yeni haber ekle</h2><button id="logout" class="secondary" type="button">Çıkış yap</button></div>
+      <form id="news-form">
+        <label>Haber başlığı<input id="title" maxlength="180" required></label>
+        <label>Kategori
+          <select id="category" required>
+            <option value="Dünya">Dünya</option>
+            <option value="Teknoloji">Teknoloji</option>
+            <option value="Eğitim">Eğitim</option>
+            <option value="Spor">Spor</option>
+          </select>
+        </label>
+        <label>Haber metni<textarea id="content" rows="7" required></textarea></label>
+        <label>Fotoğraf bağlantısı (isteğe bağlı)<input id="photo" type="url" placeholder="https://..."></label>
+        <label class="check-label"><input id="published" type="checkbox" checked> Haberi hemen yayımla</label>
+        <button class="primary" type="submit">Haberi kaydet</button>
+      </form>
+      <p id="editor-message" class="message" role="status"></p>
+      <hr>
+      <h2>Yayımladığım haberler</h2>
+      <div id="my-news" class="manage-list">Haberler yükleniyor…</div>
+    </section>
+    <p class="back-link"><a href="index.html">← Gazeteye dön</a></p>
+  </main>
+  <footer><span>TOKUR GAZETE</span><span>Yönetim paneli</span></footer>
+</body>
+</html>
