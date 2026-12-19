@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOKUR GAZETE — Dijital Gazete</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="topline"><span>BAĞIMSIZ DİJİTAL GAZETE</span><span id="today"></span></div>
+  <h1>TOKUR GAZETE</h1>
+  <p class="motto">DÜNYADAN • TEKNOLOJİDEN • EĞİTİMDEN • SPORDAN</p>
+  <nav id="nav">
+    <button class="active" data-category="Tümü">Tümü</button>
+    <button data-category="Dünya">Dünya</button>
+    <button data-category="Teknoloji">Teknoloji</button>
+    <button data-category="Eğitim">Eğitim</button>
+    <button data-category="Spor">Spor</button>
+  </nav>
+</header>
+<main>
+  <section class="notice">
+    <strong>İLK TASLAK</strong>
+    <span>Bu sürüm tasarım demosudur. Aşağıdaki örnek haberler gerçek veya güncel haber değildir. Canlı haber akışı henüz bağlanmadı.</span>
+  </section>
+  <section class="paper-head">
+    <h2>GÜNÜN HABERLERİ</h2>
+    <div class="rule"></div>
+    <p>Haberleri kaynaklarından takip edin.</p>
+  </section>
+  <section id="status" class="status">Canlı haber bağlantısı bekleniyor · Otomatik kontrol: 30 dakika hedefi</section>
+  <section id="stories" class="stories" aria-live="polite"></section>
+</main>
+<footer>
+  <strong>TOKUR GAZETE</strong>
+  <p>Haber başlıkları ve kısa özetler kaynak gösterilerek sunulmalıdır. Tam haber metinleri ve fotoğraflar için ilgili yayıncının izni gerekir.</p>
+  <small>© TOKUR GAZETE — Taslak sürüm</small>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
