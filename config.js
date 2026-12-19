@@ -3,7 +3,7 @@
 // service_role / secret key KESİNLİKLE buraya yazılmaz.
 window.TOKUR_CONFIG = {
   SUPABASE_URL: https://crijnutyejhyzbmzaxam.supabase.co
-  SUPABASE_ANON_KEY:12341234
+  SUPABASE_ANON_KEY:sb_publishable_tva9GbZ-wBWTqK3dIRIefA_UPKooQ4E
  
 }; 
  
